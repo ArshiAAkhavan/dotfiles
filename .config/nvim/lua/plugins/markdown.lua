@@ -1,17 +1,28 @@
 local M = {
-  "MeanderingProgrammer/markdown.nvim",
-  dependencies = {
-    "nvim-treesitter/nvim-treesitter",
-    "echasnovski/mini.nvim",
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "echasnovski/mini.nvim",
+    },
+    ft = { "markdown", "Avante" },
+    opts = {
+      file_types = { "markdown", "Avante" },
+    },
   },
-  config = function()
-    local markdown = require "render-markdown"
-    markdown.setup {}
-    markdown.enable()
-  end,
-  mapping = function()
-    local markdown = require "render-markdown"
-    vim.keymap.set("n", "<Leader>rm", markdown.toggle, { desc = "  markdown render toggle" })
-  end,
+  {
+    "brianhuster/live-preview.nvim",
+    cmd = "LivePreview",
+  },
 }
+
+M.mapping = function()
+  local map = vim.keymap.set
+  map("n", "<Leader>rm", function()
+    require("render-markdown").toggle()
+  end, { desc = "  markdown render toggle" })
+  map("n", "<Leader>mp", "<cmd>LivePreview start<cr>", { desc = "  markdown browser preview" })
+  map("n", "<Leader>mc", "<cmd>LivePreview close<cr>", { desc = "  markdown browser preview close" })
+end
+
 return M

@@ -10,8 +10,8 @@
 -- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "1920x0", scale = 1, mirror = "eDP-1" })
 
 -- MONITOR CONFIG
-hl.monitor({ output = "",      mode = "preferred", position = "auto", scale = "auto" })
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
+-- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
 
 ---------- BDONY SDSU lab ----------
 --- long oled
@@ -41,18 +41,39 @@ hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 
 -- |     +------+|       |
 -- |     | eDP-1|+-------+
 -- |     +------+
+--
+--- Big OLED on the LEFT (Choose one)
 -- seen both descs don't know why!
--- hl.monitor({ output = "desc:Acer Technologies XZ322QU V3 2513228553W01", mode = "2560x1440@60", position = "-2560x-1440", scale = 1 })
+hl.monitor({
+	output = "desc:Navatek Engineering Corporation NOVATEK",
+	mode = "2560x1440@60",
+	position = "-2560x-1440",
+	scale = 1,
+})
+hl.monitor({
+	output = "desc:Acer Technologies XZ322QU V3 2513228553W01",
+	mode = "2560x1440@60",
+	position = "-2560x-1440",
+	scale = 1,
+})
+-- hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@60", position = "-2560x-1440", scale = 1 })
 -- hl.monitor({ output = "desc:Navatek Engineering Corporation NOVATEK", mode = "2560x1440@60", position = "-2560x-1440", scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@60", position = "-2560x-1440", scale = 1 })
 
--- SDSU-lab rotated samsung
--- hl.monitor({ output = "desc:Samsung Electric Company LS27A800U HCRY300603", mode = "2560x1440@60", position = "0x-1965", scale = 1, transform = 3 })
+--- SDSU-lab rotated samsung
+hl.monitor({
+	output = "desc:Samsung Electric Company LS27A800U HCRY300603",
+	mode = "2560x1440@60",
+	position = "0x-1965",
+	scale = 1,
+	transform = 3,
+})
+
 -- manualy disable the duplicate samsung monitor
---- might need to change after each plug/unplug since the number changes
+-- might need to change after each plug/unplug since the number changes
 -- hl.monitor({ output = "DP-9", disabled = true })
 -- hl.monitor({ output = "DP-6", disabled = true })
 
+--- laptop
 hl.monitor({ output = "eDP-1", mode = "1920x1200@60", position = "-1920x0", scale = 1 })
 
 -- hl.workspace_rule({ workspace = "1", monitor = "DP-5", default = true })

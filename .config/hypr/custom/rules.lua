@@ -10,16 +10,20 @@
 -- ######## Window rules ########
 hl.window_rule({ match = { class = "^(floatterm)$" }, float = true })
 hl.window_rule({ match = { class = "^(floatterm)$" }, center = true })
-hl.window_rule({ match = { class = "^(aichat)$" },    float = true })
-hl.window_rule({ match = { class = "^(aichat)$" },    center = true })
+hl.window_rule({ match = { class = "^(aichat)$" }, float = true })
+hl.window_rule({ match = { class = "^(aichat)$" }, center = true })
 
 -- ######## Workspace rules ########
 hl.workspace_rule({
-    workspace = "special:floatterm",
-    on_created_empty = "[floating] alacritty --class floatterm"
+	workspace = "special:floatterm",
+	on_created_empty = "[floating] alacritty --class floatterm",
 })
 -- on_created_empty = "[floating] zen-browser --new-window 'https://gemini.google.com/u/1'"
+-- hl.workspace_rule({
+--     workspace = "special:aichat",
+--     on_created_empty = "[floating] zen-browser --new-window 'https://chatgpt.com/'"
+-- })
 hl.workspace_rule({
-    workspace = "special:aichat",
-    on_created_empty = "[floating] zen-browser --new-window 'https://chatgpt.com/'"
+	workspace = "special:aichat",
+	on_created_empty = "[floating] zen-browser --new-window 'https://gemini.google.com/u/1'",
 })
